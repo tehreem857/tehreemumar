@@ -45,6 +45,51 @@
     if (opt) serviceSelect.value = wanted;
   }
 
+  /* About portrait: turns toward the pointer.
+     With data-video="path.mp4" (a clip of the character turning her head left -> right),
+     the pointer position picks the matching frame instead of tilting the still image. */
+  const portrait = document.getElementById('portrait');
+  if (portrait) {
+    const tilt = portrait.querySelector('.portrait-tilt');
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    const loopVideo = portrait.querySelector('video');
+    if (loopVideo && reduce) loopVideo.pause();
+    let video = null;
+    if (portrait.dataset.video) {
+      video = document.createElement('video');
+      Object.assign(video, { src: portrait.dataset.video, muted: true, playsInline: true, preload: 'auto' });
+      video.setAttribute('aria-hidden', 'true');
+      video.addEventListener('loadeddata', () => {
+        const img = tilt.querySelector('img');
+        tilt.replaceChild(video, img);
+        video.currentTime = video.duration / 2;
+      }, { once: true });
+    }
+    if (reduce || !canHover) {
+      if (!reduce) portrait.classList.add('idle');
+    } else {
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      window.addEventListener('pointermove', (e) => {
+        const r = portrait.getBoundingClientRect();
+        tx = clamp((e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.45));
+        ty = clamp((e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.6));
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+      (function frame() {
+        cx += (tx - cx) * 0.07;
+        cy += (ty - cy) * 0.07;
+        if (video && video.parentNode && video.duration) {
+          video.currentTime = ((cx + 1) / 2) * (video.duration - 0.05);
+          tilt.style.transform = `rotateX(${-cy * 3}deg)`;
+        } else {
+          tilt.style.transform = `rotateY(${cx * 14}deg) rotateX(${-cy * 7}deg) translate3d(${cx * 10}px, ${cy * 6}px, 0)`;
+        }
+        requestAnimationFrame(frame);
+      })();
+    }
+  }
+
   /* Skill bars fill when visible */
   const bars = document.querySelectorAll('.bar i[data-w]');
   if (bars.length) {
