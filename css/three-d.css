@@ -329,7 +329,8 @@ main, .footer, .header { position: relative; z-index: 2; }
 .fact span { font-family: var(--font-h); font-size: 1.05rem; font-weight: 500; }
 
 /* Contact */
-.contact-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: stretch; }
+.contact-grid .contact-side { grid-auto-rows: 1fr; }
 .form-card { padding: clamp(28px, 4vw, 48px); }
 .form-card h2 { font-size: 1.5rem; margin-bottom: 26px; }
 .field { margin-bottom: 20px; }
@@ -423,7 +424,7 @@ select.input option { background: var(--bg-2); color: var(--text); }
 .svc-sec { padding: clamp(60px, 8vw, 100px) 0; }
 .section-head.center { margin-inline: auto; text-align: center; }
 
-.two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+.two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
 .deliver { padding: clamp(28px, 4vw, 44px); }
 .deliver h3 { font-size: 1.2rem; }
 .deliver .checks { margin-top: 18px; }
