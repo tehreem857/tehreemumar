@@ -81,10 +81,13 @@ main, .footer, .header { position: relative; z-index: 2; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-mark { height: 42px; width: auto; filter: drop-shadow(0 0 10px rgba(227,168,87,.35)); transition: transform .6s var(--ease); }
-.logo:hover .logo-mark { transform: rotate(-6deg) scale(1.06); }
-.logo-word { font-family: var(--font-h); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
-.footer .logo-word { font-size: 1.45rem; }
+.logo-mark { height: 52px; width: auto; filter: drop-shadow(0 0 8px rgba(227,168,87,.45)); transition: transform .6s var(--ease); }
+.logo:hover .logo-mark { transform: scale(1.06); }
+.logo-word { font-family: 'Poppins', var(--font-h); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  background: linear-gradient(180deg, #f3d48a 0%, #d9a64e 55%, #b07f2e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo-word .gold-text { color: inherit; background: none; -webkit-text-fill-color: inherit; }
+.footer .logo-word { font-size: 1.35rem; }
+.footer .logo-mark { height: 64px; }
 .nav-links { display: flex; gap: 28px; font-size: .9rem; color: var(--text-2); }
 .nav-links a { position: relative; transition: color .3s; }
 .nav-links a::after {
